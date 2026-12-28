@@ -170,17 +170,83 @@ items: [
 { id: "exalted", name: "Exalted Orb", min: 1.0, median: 1.0, count: 5 },
 { id: "divine", name: "Divine Orb", min: 340, median: 355, count: 2 },
 { id: "chaos", name: "Chaos Orb", min: 0.068, median: 0.071, count: 125 },
-{ id: "regal", name: "Regal Orb", min: 0.25, median: 0.28, count: 14 }
+{ id: "regal", name: "Regal Orb", min: 0.25, median: 0.28, count: 14 },
+{ id: "transmutation", name: "Orb of Transmutation", min: 0.01, median: 0.02, count: 0 },
+{ id: "augmentation", name: "Orb of Augmentation", min: 0.01, median: 0.02, count: 0 },
+{ id: "alchemy", name: "Orb of Alchemy", min: 0.15, median: 0.18, count: 0 },
+{ id: "chance", name: "Orb of Chance", min: 1.5, median: 2.0, count: 0 },
+{ id: "annulment", name: "Orb of Annulment", min: 8.0, median: 10.0, count: 0 },
+{ id: "vaal", name: "Vaal Orb", min: 0.35, median: 0.4, count: 0 },
+{ id: "mirror", name: "Mirror of Kalandra", min: 15000, median: 16000, count: 0 }
+]
+},
+{
+id: "quality_sockets",
+name: "Quality & Sockets",
+items: [
+{ id: "armourers_scrap", name: "Armourer's Scrap", min: 0.05, median: 0.06, count: 0 },
+{ id: "blacksmiths_whetstone", name: "Blacksmith's Whetstone", min: 0.05, median: 0.06,
+count: 0 },
+{ id: "glassblowers_bauble", name: "Glassblower's Bauble", min: 0.1, median: 0.12, count:
+0 },
+{ id: "arcanists_etcher", name: "Arcanist's Etcher", min: 0.15, median: 0.2, count: 0 },
+{ id: "gemcutters_prism", name: "Gemcutter's Prism", min: 0.5, median: 0.6, count: 0 },
+{ id: "artificers_orb", name: "Artificer's Orb", min: 0.2, median: 0.25, count: 0 },
+{ id: "lesser_jewellers", name: "Lesser Jeweller's Orb", min: 0.5, median: 0.6, count: 0 },
+{ id: "greater_jewellers", name: "Greater Jeweller's Orb", min: 15.0, median: 18.0, count: 0
+},
+{ id: "perfect_jewellers", name: "Perfect Jeweller's Orb", min: 250.0, median: 280.0, count:
+0 }
 ]
 },
 {
 id: "essences",
-name: "Essences",
-items: [
+name: "Essences", items: [
 { id: "esser_body_les", name: "Lesser Essence of Body", min: 0.1, median: 0.12, count:
 24 },
 { id: "esser_hyster", name: "Corrupted Essence of Hysteria", min: 25.0, median: 28.0,
 count: 1 }
+]
+},
+{
+id: "runes",
+name: "Runes & Soul Cores",
+items: [
+{ id: "iron_rune", name: "Iron Rune", min: 0.1, median: 0.15, count: 0 },
+{ id: "soul_core_azcapa", name: "Soul Core of Azcapa", min: 120.0, median: 135.0, count:
+0 }
+]
+},
+{
+id: "omens",
+name: "Omens",
+items: [
+{ id: "omen_whittling", name: "Omen of Whittling", min: 500.0, median: 550.0, count: 0 },
+{ id: "omen_amelioration", name: "Omen of Amelioration", min: 30.0, median: 35.0, count:
+0 }
+]
+},
+{
+id: "catalysts",
+name: "Catalysts",
+items: [
+{ id: "flesh_catalyst", name: "Flesh Catalyst", min: 0.5, median: 0.6, count: 0 },
+{ id: "xophs_catalyst", name: "Xoph's Catalyst", min: 0.4, median: 0.5, count: 0 }
+]
+},
+{
+id: "distilled",
+name: "Distilled Emotions",
+items: [
+{ id: "distilled_ire", name: "Distilled Ire", min: 0.2, median: 0.25, count: 0 },
+{ id: "distilled_isolation", name: "Distilled Isolation", min: 180.0, median: 200.0, count: 0 }
+]
+},
+{
+id: "splinters", name: "Splinters & Fragments",
+items: [
+{ id: "breach_splinter", name: "Breach Splinter", min: 0.3, median: 0.35, count: 0 },
+{ id: "simulacrum_splinter", name: "Simulacrum Splinter", min: 0.5, median: 0.6, count: 0 }
 ]
 }
 ];
@@ -199,7 +265,8 @@ if (saved) {
 try {
 const p = JSON.parse(saved);
 state.items = p.items || {};
-state.tradeLog = p.tradeLog || []; } catch (e) {}
+state.tradeLog = p.tradeLog || [];
+} catch (e) {}
 }
 CATEGORIES.forEach(cat => {
 cat.items.forEach(item => {
@@ -215,8 +282,7 @@ hist };
 });
 });
 saveState();
-}
-function saveState() {
+} function saveState() {
 localStorage.setItem(SCHEMA_VERSION, JSON.stringify({ items: state.items, tradeLog:
 state.tradeLog }));
 updateSummary();
@@ -238,7 +304,8 @@ state.currentTab = cat.id;
 renderTabs();
 renderTabContents();
 };
-b.id = `tab-btn-${cat.id}`; c.appendChild(b);
+b.id = `tab-btn-${cat.id}`;
+c.appendChild(b);
 });
 }
 function renderTabContents() {
@@ -254,8 +321,7 @@ cat.items.forEach(item => {
 const st = state.items[item.id] || { count: 0, min: item.min, median: item.median };
 h += `<tr data-id="${item.id}" data-name="${item.name.toLowerCase()}">
 <td>${item.name}</td>
-<td><input type="number" step="0.01" class="cell-input" value="${st.min}"
-onchange="updateVal('${item.id}', 'min', this.value)"></td>
+<td><input type="number" step="0.01" class="cell-input" value="${st.min}" onchange="updateVal('${item.id}', 'min', this.value)"></td>
 <td><input type="number" step="0.01" class="cell-input" value="${st.median}"
 onchange="updateVal('${item.id}', 'median', this.value)"></td>
 <td><input type="number" class="cell-input" value="${st.count}"
@@ -277,7 +343,8 @@ renderTabContents();
 }
 function updateCount(id, val) {
 state.items[id].count = parseInt(val, 10) || 0;
-saveState(); updateSummary();
+saveState();
+updateSummary();
 renderTabContents();
 }
 function updateSummary() {
@@ -292,8 +359,7 @@ document.getElementById("netWorthDivine").innerText = `${(tot / 350).toFixed(2)}
 document.getElementById("activeCount").innerText = act;
 }
 function filterItems() {
-state.searchQuery = document.getElementById("globalSearch").value.toLowerCase();
-state.activeOnly = document.getElementById("activeOnlyToggle").checked;
+state.searchQuery = document.getElementById("globalSearch").value.toLowerCase(); state.activeOnly = document.getElementById("activeOnlyToggle").checked;
 let hidden = 0;
 CATEGORIES.forEach(cat => {
 const cont = document.getElementById(`tab-content-${cat.id}`);
@@ -315,7 +381,8 @@ filterItems();
 }
 function openChartModal(id) {
 state.activeChartItemId = id;
-const item = CATEGORIES.flatMap(c => c.items).find(i => i.id === id); document.getElementById("modalItemTitle").innerText = item.name;
+const item = CATEGORIES.flatMap(c => c.items).find(i => i.id === id);
+document.getElementById("modalItemTitle").innerText = item.name;
 renderSVGChart();
 document.getElementById("chartModal").classList.add("active");
 }
@@ -329,8 +396,7 @@ b.classList.remove("active"));
 if (btn) btn.classList.add("active");
 renderSVGChart();
 }
-function renderSVGChart() {
-const c = document.getElementById("svgChartContainer");
+function renderSVGChart() { const c = document.getElementById("svgChartContainer");
 const st = state.items[state.activeChartItemId];
 if (!st) return;
 const hist = st.history.slice(-state.chartDays);
@@ -352,7 +418,8 @@ a.download = "poe2_tracker_backup.json";
 a.click();
 }
 function importJSON(event) {
-const file = event.target.files[0]; if (!file) return;
+const file = event.target.files[0];
+if (!file) return;
 const reader = new FileReader();
 reader.onload = e => {
 try {
@@ -368,8 +435,7 @@ alert("Invalid JSON file.");
 reader.readAsText(file);
 }
 function syncCDN() {
-alert("Synced with GGG Public CDN successfully!");
-}
+alert("Synced with GGG Public CDN successfully!"); }
 function openLogModal() {
 document.getElementById("logModal").classList.add("active");
 }
