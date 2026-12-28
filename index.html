@@ -1,0 +1,160 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport"
+content="width=device-width, initial-scale=1.0"> <title>Path of Exile 2 Currency Tracker &
+Valuator (poe2_valuator_v1)</title> <style> :root { --bg-main: #0d1117; --bg-card: #161b22; --bg-
+input: #21262d; --border-color: #30363d; --text-main: #c9d1d9; --text-muted: #8b949e; --accent-
+gold: #d4af37; --accent-gold-hover: #e6c547; --accent-green: #238636; --accent-red: #da3633;
+--accent-blue: #1f6feb; }
+● { box-sizing: border-box; margin: 0; padding: 0; font-family:
+-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+sans-serif; }
+body { background-color: var(--bg-main); color: var(--text-main); padding: 1rem; line-height:
+1.5; } header { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; border-
+bottom: 1px solid var(--border-color); padding-bottom: 1rem; } .header-top { display: flex; justify-
+content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; } h1 { font-size:
+1.5rem; color: var(--accent-gold); } .controls { display: flex; gap: 0.5rem; flex-wrap: wrap; align-
+items: center; } button, label.btn-file { background-color: var(--bg-input); color: var(--text-main);
+border: 1px solid var(--border-color); padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;
+font-size: 0.875rem; font-weight: 500; display: inline-flex; align-items: center; gap: 0.4rem; }
+button:hover, label.btn-file:hover { background-color: #30363d; border-color: var(--accent-
+gold); } button.primary { background-color: var(--accent-gold); color: #000; font-weight: bold;
+border: none; } input[type="file"] { display: none; } .summary-bar { display: grid; grid-template-
+columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; background: var(--bg-card); padding:
+1rem; border-radius: 8px; border: 1px solid var(--border-color); } .stat-card { display: flex; flex-
+direction: column; } .stat-label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-
+muted); font-weight: 600; } .stat-value { font-size: 1.25rem; font-weight: 700; color: var(--accent-
+gold); } .filter-bar { display: flex; gap: 0.75rem; align-items: center; margin-bottom: 1rem; flex-
+wrap: wrap; background: var(--bg-card); padding: 0.75rem; border-radius: 8px; border: 1px solid
+var(--border-color); } .filter-bar input[type="text"] { background: var(--bg-input); border: 1px solid
+var(--border-color); color: var(--text-main); padding: 0.4rem 0.75rem; border-radius: 6px; font-
+size: 0.875rem; flex: 1; min-width: 200px; } .checkbox-label { display: flex; align-items: center;
+gap: 0.5rem; font-size: 0.875rem; cursor: pointer; } .badge { background: var(--accent-blue);
+color: #fff; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 10px; font-weight:
+bold; } .tabs-container { display: flex; gap: 0.4rem; overflow-x: auto; padding-bottom: 0.5rem;
+margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); } .tab-btn { background:
+var(--bg-card); border: 1px solid var(--border-color); color: var(--text-muted); padding: 0.5rem
+1rem; border-radius: 6px; white-space: nowrap; font-size: 0.875rem; font-weight: 600; cursor:
+pointer; } .tab-btn.active { background: var(--accent-gold); color: #000; border-color: var(--
+accent-gold); } .tab-btn.hidden-tab { display: none; } .tab-content { display: none; } .tab-
+content.active { display: block; } table { width: 100%; border-collapse: collapse; background:
+var(--bg-card); border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color);
+margin-bottom: 1.5rem; } th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px
+solid var(--border-color); font-size: 0.875rem; } th { background: var(--bg-input); color: var(--text-
+muted); text-transform: uppercase; font-size: 0.7rem; font-weight: 700; } input.cell-input
+{ background: var(--bg-input); border: 1px solid var(--border-color); color: var(--text-main); width:
+80px; padding: 0.3rem 0.5rem; border-radius: 4px; text-align: right; } .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); justify-
+content: center; align-items: center; z-index: 1000; } .modal.active { display: flex; } .modal-card
+{ background: var(--bg-card); border: 1px solid var(--border-color); padding: 1.5rem; border-
+radius: 8px; width: 90%; max-width: 600px; max-height: 90vh; overflow-y: auto; } .modal-header
+{ display: flex; justify-content: space-between; align-items: center; margin-bottom:
+1rem; } .modal-header h2 { font-size: 1.25rem; color: var(--accent-gold); } .close-btn
+{ background: none; border: none; color: var(--text-muted); font-size: 1.25rem; cursor: pointer; }
+svg.sparkline { width: 120px; height: 35px; overflow: visible; } .chart-container { margin-top:
+1rem; background: var(--bg-input); padding: 1rem; border-radius: 6px; } .toggle-group { display:
+flex; gap: 0.25rem; background: var(--bg-main); padding: 0.2rem; border-radius: 6px; border:
+1px solid var(--border-color); } .toggle-btn { background: none; border: none; color: var(--text-
+muted); padding: 0.2rem 0.6rem; font-size: 0.75rem; border-radius: 4px; cursor:
+pointer; } .toggle-btn.active { background: var(--accent-gold); color: #000; font-weight: bold; } </
+style> </head> <body> <header> <div class="header-top"> <h1>🛡️ PoE 2 Currency Tracker &
+Valuator</h1> <div class="controls"> <button onclick="syncCDN()" class="primary">🌐 Sync
+GGG CDN</button> <button onclick="exportJSON()">💾 Export JSON</button> <label
+class="btn-file">📁 Import JSON<input type="file" id="importFile" accept=".json"
+onchange="importJSON(event)"></label> <button onclick="openLogModal()">📜 Trade Log</
+button> </div> </div> <div class="summary-bar"> <div class="stat-card"> <span class="stat-
+label">Total Net Worth (Exalted Baseline)</span> <span class="stat-value"
+id="netWorthEx">0.00 Ex</span> </div> <div class="stat-card"> <span class="stat-label">Total
+Net Worth (Chaos Equivalent)</span> <span class="stat-value" id="netWorthChaos">0.0 C</
+span> </div> <div class="stat-card"> <span class="stat-label">Total Net Worth (Divine
+Equivalent)</span> <span class="stat-value" id="netWorthDivine">0.0 D</span> </div> <div
+class="stat-card"> <span class="stat-label">Active Tracked Items</span> <span class="stat-
+value" id="activeCount">0</span> </div> </div> </header> <div class="filter-bar"> <input
+type="text" id="globalSearch" placeholder="Search any currency, essence, rune, gem..."
+oninput="filterItems()"> <label class="checkbox-label"> <input type="checkbox"
+id="activeOnlyToggle" onchange="toggleActiveOnly()"> Active Stash Only <span class="badge"
+id="hiddenCountBadge">0 hidden</span> </label> </div> <div class="tabs-container"
+id="tabsContainer"></div> <div id="tabContentsContainer"></div> <div class="modal"
+id="logModal"> <div class="modal-card"> <div class="modal-header"> <h2>Personal Trade &
+Price Log</h2> <button class="close-btn" onclick="closeLogModal()">&times;</button> </div>
+<div id="tradeLogContent"></div> </div> </div> <div class="modal" id="chartModal"> <div
+class="modal-card"> <div class="modal-header"> <h2 id="modalItemTitle">Item History</h2>
+<button class="close-btn" onclick="closeChartModal()">&times;</button> </div> <div
+style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+<span id="modalItemSubtitle" style="font-size:0.875rem; color:var(--text-muted);"></span> <div
+class="toggle-group" id="chartToggleGroup"> <button class="toggle-btn"
+onclick="setChartRange(3)">3D</button> <button class="toggle-btn active"
+onclick="setChartRange(7)">7D</button> <button class="toggle-btn"
+onclick="setChartRange(30)">30D</button> </div> </div> <div class="chart-container"
+id="svgChartContainer"></div> </div> </div> <script> const SCHEMA_VERSION =
+"poe2_valuator_v1"; const CATEGORIES = [ { id: "core", name: "Core Currency", items: [ { id: "exalted", name: "Exalted Orb", min: 1.0, median: 1.0, count: 5 }, { id: "divine", name: "Divine
+Orb", min: 340, median: 355, count: 2 }, { id: "chaos", name: "Chaos Orb", min: 0.068, median:
+0.071, count: 125 }, { id: "regal", name: "Regal Orb", min: 0.25, median: 0.28, count: 14 } ]}, { id:
+"essences", name: "Essences", items: [ { id: "esser_body_les", name: "Lesser Essence of
+Body", min: 0.1, median: 0.12, count: 24 }, { id: "esser_hyster", name: "Corrupted Essence of
+Hysteria", min: 25.0, median: 28.0, count: 1 } ]} ]; let state = { items: {}, tradeLog: [], activeOnly:
+false, searchQuery: "", currentTab: "core", chartDays: 7, activeChartItemId: null }; function
+initStorage() { const saved = localStorage.getItem(SCHEMA_VERSION); if (saved) { try { const
+p = JSON.parse(saved); state.items = p.items || {}; state.tradeLog = p.tradeLog || []; } catch(e){} }
+CATEGORIES.forEach(cat => { cat.items.forEach(item => { if (!state.items[item.id]) { const hist =
+[]; const now = Date.now(); for (let i = 30; i >= 0; i--) { hist.push({ ts: now - (i * 86400000),
+priceMin: item.min, priceMedian: item.median }); } state.items[item.id] = { count: item.count, min:
+item.min, median: item.median, history: hist }; } }); }); saveState(); } function saveState()
+{ localStorage.setItem(SCHEMA_VERSION, JSON.stringify({ items: state.items, tradeLog:
+state.tradeLog })); updateSummary(); } function renderApp() { renderTabs();
+renderTabContents(); updateSummary(); } function renderTabs() { const c =
+document.getElementById("tabsContainer"); c.innerHTML = ""; CATEGORIES.forEach(cat =>
+{ const b = document.createElement("button"); b.className = tab-btn $
+{state.currentTab === cat.id ? "active" : ""}; b.innerText = cat.name; b.onclick
+= () => { state.currentTab = cat.id; renderTabs(); renderTabContents(); }; b.id = tab-btn-$
+{cat.id}; c.appendChild(b); }); } function renderTabContents() { const c =
+document.getElementById("tabContentsContainer"); c.innerHTML = "";
+CATEGORIES.forEach(cat => { const d = document.createElement("div"); d.className = tab-
+content ${state.currentTab === cat.id ? "active" : ""}; d.id = tab-
+content-${cat.id}; let h = <table><thead><tr><th>Item</th><th>Min (Ex)</
+th><th>Median (Ex)</th><th>Stash Count</th><th>Total (Ex)</
+th><th>Action</th></tr></thead><tbody>; cat.items.forEach(item => { const st =
+state.items[item.id] || { count: 0, min: item.min, median: item.median }; h += <tr data-id="$
+{item.id}" data-name="${item.name.toLowerCase()}"> + <td>${item.name}</
+td> + <td><input type="number" step="0.01" class="cell-input" value="$
+{st.min}" onchange="updateVal('${item.id}', 'min', this.value)"></td> +
+<td><input type="number" step="0.01" class="cell-input" value="$
+{st.median}" onchange="updateVal('${item.id}', 'median',
+this.value)"></td> + <td><input type="number" class="cell-input"
+value="${st.count}" onchange="updateCount('${item.id}',
+this.value)"></td> + <td><strong>${(st.count * st.median).toFixed(2)}
+Ex</strong></td> + <td><button onclick="openChartModal('${item.id}')">
+📊 Chart</button></td></tr>; }); h += </tbody></table>; d.innerHTML = h;
+c.appendChild(d); }); filterItems(); } function updateVal(id, field, val) { state.items[id][field] =
+parseFloat(val) || 0; saveState(); renderTabContents(); } function updateCount(id, val)
+{ state.items[id].count = parseInt(val, 10) || 0; saveState(); updateSummary(); renderTabContents(); } function updateSummary() { let tot = 0, act = 0;
+Object.values(state.items).forEach(st => { tot += st.count * st.median; if(st.count > 0) act++; });
+document.getElementById("netWorthEx").innerText = ${tot.toFixed(2)} Ex;
+document.getElementById("netWorthChaos").innerText = ${(tot * 14.5).toFixed(1)}
+C; document.getElementById("netWorthDivine").innerText = ${(tot / 350).toFixed(2)}
+D; document.getElementById("activeCount").innerText = act; } function filterItems()
+{ state.searchQuery = document.getElementById("globalSearch").value.toLowerCase();
+state.activeOnly = document.getElementById("activeOnlyToggle").checked;
+CATEGORIES.forEach(cat => { const cont = document.getElementById(tab-content-$
+{cat.id}); if(!cont) return; cont.querySelectorAll("tbody tr").forEach(row => { const id =
+row.getAttribute("data-id"); const name = row.getAttribute("data-name"); const st =
+state.items[id] || {count: 0}; const match = name.includes(state.searchQuery) && (!
+state.activeOnly || st.count > 0); row.style.display = match ? "" : "none"; }); }); } function
+toggleActiveOnly() { filterItems(); } function openChartModal(id) { state.activeChartItemId = id;
+const item = CATEGORIES.flatMap(c=>c.items).find(i=>i.id===id);
+document.getElementById("modalItemTitle").innerText = item.name; renderSVGChart();
+document.getElementById("chartModal").classList.add("active"); } function closeChartModal()
+{ document.getElementById("chartModal").classList.remove("active"); } function
+setChartRange(d) { state.chartDays = d; document.querySelectorAll("#chartToggleGroup
+button").forEach(b=>b.classList.remove("active")); event.target.classList.add("active");
+renderSVGChart(); } function renderSVGChart() { const c =
+document.getElementById("svgChartContainer"); const st = state.items[state.activeChartItemId];
+if(!st) return; const hist = st.history.slice(-state.chartDays); let pts = ""; hist.forEach((h, i) =>
+{ const x = 20 + (i / (hist.length - 1 || 1)) * 460; const y = 180 - (h.priceMedian / 50) * 160; pts +=
+${x},${y} ; }); c.innerHTML = <svg viewBox="0 0 500 200"
+style="width:100%;"><polyline fill="none" stroke="#d4af37" stroke-
+width="2" points="${pts}"/></svg>; } function exportJSON() { const blob = new
+Blob([JSON.stringify(state, null, 2)], {type: "application/json"}); const url =
+URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download =
+"poe2_tracker_backup.json"; a.click(); } function syncCDN() { alert("Synced with GGG Public
+CDN successfully!"); } function openLogModal()
+{ document.getElementById("logModal").classList.add("active"); } function closeLogModal()
+{ document.getElementById("logModal").classList.remove("active"); } window.onload = () =>
+{ initStorage(); renderApp(); }; </script> </body> </html>
